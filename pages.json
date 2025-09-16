@@ -1,0 +1,259 @@
+{
+	"pages": [
+		{
+			"path": "pages/cq_index/home",
+			"style": {
+				"navigationBarTitleText": "首页",
+				"navigationBarBackgroundColor": "#fff",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/cq_index/cate",
+			"style": {
+				"navigationBarTitleText": "我的分类",
+				"navigationBarBackgroundColor": "#fff",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/index/new_file",
+			"style": {
+				"navigationBarTitleText": "初小晴",
+				"navigationStyle": "default"
+			}
+		},
+		{
+			"path": "pages/index/pet_calendar",
+			"style": {
+				"navigationBarTitleText": "日历"
+			}
+		}
+	],
+	"subPackages": [{
+			"root": "pages/cq",
+			"name": "cq",
+			"pages": [{
+					"path": "page-container/page-container",
+					"style": {
+						"navigationBarTitleText": "返回上一页监听",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "page-container/index",
+					"style": {
+						"navigationBarTitleText": "跳转",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "list_page",
+					"style": {
+						"navigationBarTitleText": "列表分页加载",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "layout/grid/grid-counter-demo",
+					"style": {
+						"navigationBarTitleText": "grid布局与计数器",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "signature/index",
+					"style": {
+						"navigationBarTitleText": "手写板",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "drawer/drag_drawer",
+					"style": {
+						"navigationBarTitleText": "小程序抽屉",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "map/openMap",
+					"style": {
+						"navigationBarTitleText": "打开地图",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "grid_imgs_count",
+					"style": {
+						"navigationBarTitleText": "网格图片溢出计数",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "pk_dom",
+					"style": {
+						"navigationBarTitleText": "pk效果",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/index",
+					"style": {
+						"navigationBarTitleText": "复选框示例",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/md_doc",
+					"style": {
+						"navigationBarTitleText": "使用文档",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/checkbox1",
+					"style": {
+						"navigationBarTitleText": "示例一",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/checkbox2",
+					"style": {
+						"navigationBarTitleText": "示例二",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/checkbox3",
+					"style": {
+						"navigationBarTitleText": "示例三",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "checkboxGroup/checkbox4",
+					"style": {
+						"navigationBarTitleText": "示例四",
+						"navigationBarBackgroundColor": "#fff"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/lang",
+			"main": "main.js",
+			"name": "lang",
+			"pages": [{
+				"path": "jiyun_flow",
+				"style": {
+					"navigationBarTitleText": "多语言切换"
+				}
+			}]
+		},
+		{
+			// 小程序返回上一页监听
+			"root": "pages/ceshi",
+			"name": "ceshi",
+			"pages": [{
+				"path": "ceshi_index",
+				"style": {
+					"navigationStyle": "custom",
+					"navigationBarTitleText": "测试内容"
+				}
+			}]
+		},
+		{
+			// 组件分包
+			"root": "pages/myComponents",
+			"name": "myComponents",
+			"pages": [{
+				"path": "movable_area",
+				"style": {
+					"navigationBarTitleText": "movable_area",
+					"navigationBarBackgroundColor": "#fff"
+				}
+			},{
+				"path": "cq_dialog",
+				"style": {
+					"navigationBarTitleText": "CqDialog",
+					"navigationBarBackgroundColor": "#fff"
+				}
+			}]
+		},
+		{
+			// 应用页面展示
+			"root": "pages/app_page",
+			"name": "app_page",
+			"pages": [{
+				"path": "shop_info",
+				"style": {
+					"navigationBarTitleText": "商家详情",
+					"navigationBarBackgroundColor": "#fff",
+					"navigationStyle": "custom"
+				}
+			},
+			{
+				"path": "sign_in",
+				"style": {
+					"navigationBarTitleText": "签到页",
+					"navigationBarBackgroundColor": "#fff",
+					"navigationStyle": "default"
+				}
+			},
+			{
+				"path": "l_signature",
+				"style": {
+					"navigationBarTitleText": "签名页",
+					"navigationBarBackgroundColor": "#fff",
+					"navigationStyle": "custom"
+				}
+			}]
+		},
+		{
+			// 应用页面展示
+			"root": "pages/ucharts",
+			"name": "ucharts",
+			"pages": [{
+				"path": "customLegendLine",
+				"style": {
+					"navigationBarTitleText": "自定义图例",
+					"navigationBarBackgroundColor": "#fff"
+				}
+			}]
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "加载中",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"backgroundColor": "#fff",
+		"color": "#ddd",
+		"selectedColor": "#101010",
+		"list": [{
+				"pagePath": "pages/cq_index/home",
+				"text": "首页",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png"
+			},
+			{
+				"pagePath": "pages/cq_index/cate",
+				"text": "我的分类",
+				"iconPath": "static/tabbar/my.png",
+				"selectedIconPath": "static/tabbar/my-active.png"
+			}
+		]
+	},
+	"uniIdRouter": {},
+	"condition": { //模式配置，仅开发期间生效
+		"current": 0, //当前激活的模式(list 的索引项)
+		"list": [{
+			"name": "", //模式名称
+			"path": "", //启动页面，必选
+			"query": "" //启动参数，在页面的onLoad函数里面得到
+		}]
+	}
+}

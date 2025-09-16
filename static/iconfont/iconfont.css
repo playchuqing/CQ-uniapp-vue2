@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "iconfont-cq"; /* Project id 4417715 */
+  src: url('~@/static/iconfont/iconfont.woff2?t=1711416738994') format('woff2'),
+       url('~@/static/iconfont/iconfont.woff?t=1711416738994') format('woff'),
+       url('~@/static/iconfont/iconfont.ttf?t=1711416738994') format('truetype');
+}
+
+.iconfont-cq {
+  font-family: "iconfont-cq" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cq-fanhui:before {
+  content: "\e601";
+}
+
+.cq-huojian:before {
+  content: "\e6c0";
+}
+
+.cq-xiala:before {
+  content: "\e65c";
+}
+
+.cq-shoujihao:before {
+  content: "\e622";
+}
+
+.cq-mima:before {
+  content: "\e621";
+}
+
+.cq-dianhua:before {
+  content: "\e685";
+}
+
+.cq-dingwei:before {
+  content: "\e67b";
+}
+
+.cq-shuaxin:before {
+  content: "\e8b9";
+}
+
+.cq-banyuan2:before {
+  content: "\e600";
+}
+

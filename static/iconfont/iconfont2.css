@@ -1,0 +1,33 @@
+@font-face {
+  font-family: "iconfont2"; /* Project id 3416323 */
+  src: url('/static/iconfont/iconfont2.ttf?t=1653027842632') format('truetype');
+}
+
+.iconfont2 {
+  font-family: "iconfont2" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-choose:before {
+  content: "\e63b";
+}
+
+.icon-xiazai:before {
+  content: "\e61a";
+}
+
+.icon-jiantou_xiangyou:before {
+  content: "\eb08";
+}
+
+.icon-fuzhi:before {
+  content: "\ec7a";
+}
+
+.icon-zhongzhi:before {
+  content: "\e608";
+}
+

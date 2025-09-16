@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "iconfont-cq"; /* Project id 4417715 */
+  src: url('~@/static/iconfont_cq/iconfont.woff2?t=1756777279205') format('woff2'),
+       url('~@/static/iconfont_cq/iconfont.woff?t=1756777279205') format('woff'),
+       url('~@/static/iconfont_cq/iconfont.ttf?t=1756777279205') format('truetype');
+}
+
+.iconfont-cq {
+  font-family: "iconfont-cq" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cq-guanbi:before {
+  content: "\e654";
+}
+
+.cq-xiazai:before {
+  content: "\e606";
+}
+
+.cq-shanchu:before {
+  content: "\e74c";
+}
+
+.cq-shanchu1:before {
+  content: "\e630";
+}
+
+.cq-mima:before {
+  content: "\e6a6";
+}
+
+.cq-shoujihaoicon:before {
+  content: "\e663";
+}
+
+.cq-zhifushibai:before {
+  content: "\e634";
+}
+
+.cq-warning:before {
+  content: "\e605";
+}
+
+.cq-tixingshixin:before {
+  content: "\ec72";
+}
+
+.cq-shibai:before {
+  content: "\e64e";
+}
+
+.cq-chenggong:before {
+  content: "\e60d";
+}
+
+.cq-zhongxinjiazai:before {
+  content: "\e6c0";
+}
+
+.cq-xiaochengxufanhui:before {
+  content: "\e6f7";
+}
+
+.cq-tianjia:before {
+  content: "\e63f";
+}
+
+.cq-xiaochengxufanhuishouyeanniu:before {
+  content: "\e601";
+}
+
+.cq-xiala:before {
+  content: "\e65c";
+}
+
