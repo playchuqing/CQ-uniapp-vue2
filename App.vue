@@ -14,6 +14,20 @@
 			}else {
 				console.log('不处理')
 			}
+			uni.loadFontFace({
+			 family: 'iconfont', // 字体名称
+			 global:true,
+			 source: 'url("https://mxx-onsite.uxphp.net/front/iconfont.ttf")', // 字体文件的 URL
+			 success(res) {
+			   console.log(res.status); // 加载成功的回调
+			 },
+			 fail(res) {
+			   console.log(res.status); // 加载失败的回调
+			 },
+			 complete(res) {
+			   console.log(res.status); // 加载完成的回调
+			 }
+			});
 		},
 		onShow: function() {
 			console.log('App Show')

@@ -1,7 +1,8 @@
 import App from './App'
 import util from 'utils/util';
+import { screenOrientation } from '@/utils/screenOrientation.js';
 Vue.prototype.$util = util;
-
+Vue.prototype.$screenOrientation = screenOrientation;
 // #ifndef VUE3
 import Vue from 'vue'
 
@@ -12,7 +13,6 @@ let i18nConfig = {
   locale:uni.getStorageSync('think-lang')?uni.getStorageSync('think-lang'):'zh_cn',
   messages
 }
-
 // 多语言
 import VueI18n from 'vue-i18n'
 Vue.use(VueI18n)

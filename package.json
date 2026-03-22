@@ -2,6 +2,7 @@
   "dependencies": {
     "dompurify": "^3.2.6",
     "highlight.js": "^11.11.1",
+    "html5-qrcode": "^2.3.8",
     "marked": "^16.2.1"
   }
 }

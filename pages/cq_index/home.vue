@@ -109,6 +109,11 @@
 </script>
 
 <style scoped lang="scss">
+	.myicon {
+		&:before {
+			content: '\e619';
+		}
+	}
 	.container {
 		width: 100%;
 		padding: 30rpx;

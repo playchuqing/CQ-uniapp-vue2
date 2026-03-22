@@ -17,13 +17,6 @@
 			}
 		},
 		{
-			"path": "pages/index/new_file",
-			"style": {
-				"navigationBarTitleText": "初小晴",
-				"navigationStyle": "default"
-			}
-		},
-		{
 			"path": "pages/index/pet_calendar",
 			"style": {
 				"navigationBarTitleText": "日历"
@@ -158,8 +151,15 @@
 			"pages": [{
 				"path": "ceshi_index",
 				"style": {
-					"navigationStyle": "custom",
-					"navigationBarTitleText": "测试内容"
+					"navigationStyle": "default",
+					"navigationBarTitleText": "列表"
+				}
+			},
+			{
+				"path": "scan",
+				"style": {
+					"navigationStyle": "default",
+					"navigationBarTitleText": ""
 				}
 			}]
 		},
@@ -227,7 +227,8 @@
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "加载中",
 		"navigationBarBackgroundColor": "#F8F8F8",
-		"backgroundColor": "#F8F8F8"
+		"backgroundColor": "#F8F8F8",
+		"pageOrientation": "auto" // auto 支持横竖屏自动切换/ portrait 强制竖屏 / landscape 强制横屏
 	},
 	"tabBar": {
 		"backgroundColor": "#fff",

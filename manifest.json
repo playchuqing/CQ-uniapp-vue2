@@ -49,6 +49,19 @@
     },
     /* 快应用特有相关 */
     "quickapp" : {},
+    "h5" : {
+        "title" : "你的应用名称",
+        "router" : {
+            "mode" : "hash", // 推荐使用 history 模式，SEO 友好
+            "base" : "./" // 部署的子路径，如果放在根目录就用 "/"
+        },
+        "publicPath" : "/", // 资源路径
+        "template" : "template.h5.html",
+        "devServer" : {
+            "https" : false,
+            "port" : 8080
+        }
+    },
     /* 小程序特有相关 */
     "mp-weixin" : {
         "appid" : "wx07a7887b68cac241",
@@ -59,6 +72,12 @@
         "permission" : {
             "scope.userLocation" : {
                 "desc" : "你的位置信息将用于和门店的距离长度"
+            },
+            "scope.camera" : {
+                "desc" : "用于拍照"
+            },
+            "scope.writePhotosAlbum" : {
+                "desc" : "用于保存照片到相册"
             }
         },
         "requiredPrivateInfos" : [

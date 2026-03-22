@@ -21,9 +21,9 @@
 				type: Number,
 				default: 0
 			},
-			BarTitle: {
+			title: {
 				type: String,
-				default: 'navigationBar'
+				default: null
 			},
 			showbgImg: {
 				type: Boolean,
@@ -145,7 +145,7 @@
         	      @click="goBack"></view>
         	<view :style="[{color:Config.color},Config.backgroundColor === 'transparent'?{textShadow: '2px 2px 6px rgb(0 0 0)'}:{}]"
         	      style="font-size: 36rpx;position: relative;display: flex;align-items: center;justify-content: center;">
-        	  {{BarTitle}}
+        	  <text v-if="title">{{title}}</text>
         	</view>
         </slot>
       </view>
@@ -184,6 +184,8 @@
 	.header_nav {
 		position: fixed;
 		top: 0;
+		left: 0;
+		right: 0;
 		width: 100%;
 		z-index: 999;
 		//顶部导航栏
@@ -210,6 +212,7 @@
 		top: 0;
 		z-index: 10;
 		width: 100%;
+		left: 0;
 		overflow: hidden;
 	}
 

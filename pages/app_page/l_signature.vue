@@ -3,7 +3,7 @@
 		<HeaderBar
 			ref="header-bar"
 			class="header-bar"
-			BarTitle="签名页"
+			title="签名页"
 			:Config="{
 				indexBgHid: true,
 				backgroundColor: '#fff',

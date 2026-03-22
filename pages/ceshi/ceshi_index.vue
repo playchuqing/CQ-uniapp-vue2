@@ -1,135 +1,212 @@
 <template>
-	<view class="container">
-		<HeaderBar :Config="{backgroundColor: '#3bc98d',color:'#fff'}" BarTitle="百家讲坛"></HeaderBar>
-		<view class="video-info">
-			<view class="video-info__video-box">
-				<videoCard :main-padding="'28rpx 30rpx'" :border-radius="'0'" :data="{
-							id:2,
-							title: `标题2`,
-							video_url:'https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/2minute-demo.mp4',
-							video_thumb:`https://picsum.photos/100/45?random=2`,
-							add_time:'2025-09-02 12:22'
-						}"></videoCard>
+	<view class="_w-max">
+		<view class="_w-max" style="height: 4rpx;position: sticky;top:0;" id="list-header-relative-to"></view>
+		<view class="banner">
+			<image class="_w-max" src="/static/susu.jpg" mode="widthFix"></image>
+		</view>
+		<view class="list-container safe-area-bottom">
+			<view class="list-header" :class="{'list-header--show':appear}" :style="appear?'background:#f5f5f5;':''">
+				待处理
 			</view>
-			<view class="_w-max _h-10" style="background: #f7f7f7;"></view>
-			<view class="info-txt">
-				<textarea class="_w-max" :value="text" disabled></textarea>
+			<view class="list-card">
+				<!-- 骨架屏（首次加载时显示） -->
+				<view class="list-skeleton" v-for="(item, index) in formData.limit" :key="`skeleton-${index}`"
+					v-if="loading && list.length === 0"></view>
+				<!-- 真实列表 -->
+				<view class="list-item" v-for="(item,index) in list" :key="item.id"></view>
+			</view>
+			<view class="loading" v-if="loading || noMore">
+				<text v-if="noMore">没有更多了</text>
+				<text v-else>{{formData.page===1?'加载中...':'加载更多...'}}</text>
 			</view>
 		</view>
-		<!-- #ifdef MP-WEIXIN -->
-		<view class="_w-max">
-			<view class="_w-max" :style="{height:componentHeight+30+'px'}"></view>
-			<view class="_w-max _pos-fixed _bottom _left safe-area-bottom _white-bg _z-index-8" id="qrcode-add-footer"
-				ref="qrcode-add-footer">
-				<view class="_pad-top-15 _pad-x-15 _pad-bottom-10">
-					<view class="_w-max _border-radius-5 theme-color-bg _white _flex-row-center-mid _font-15"
-						style="height: 88rpx;" @click="openChannelsActivity">
-						跳转至视频号
-					</view>
-				</view>
-			</view>
-		</view>
-		<!-- #endif -->
+		<!-- <view class="footer" :class="{'footer-appear':appear2}"></view> -->
 	</view>
 </template>
 
 <script>
-	import HeaderBar from '@/components/HeaderBar/index.vue';
-	import videoCard from './videoCard.vue';
+	import fetchData from '@/utils/fetchData';
 	export default {
-		components: {
-			HeaderBar,
-			videoCard
-		},
 		data() {
 			return {
-				id: null,
-				videoUrl: 'https://qiniu-web-assets.dcloud.net.cn/unidoc/zh/2minute-demo.mp4',
-				text: `123`,
-				componentHeight: 0,
-				info: {
-
-				}
+				observer: null,
+				observer2: null,
+				formData: {
+					page: 1,
+					limit: 8
+				},
+				list: [],
+				appear: false,
+				appear2: false,
+				loading: false,
+				noMore: false
 			}
 		},
-		onLoad(opt) {
-			const {
-				id = 0
-			} = opt;
-			this.id = id;
+		onLoad() {
+			this.getList();
 		},
-		onShow() {
+		onUnload() {
+			// 销毁观察器，避免内存泄漏
+			if (this.observer) {
+				this.observer.disconnect();
+				this.observer = null;
+			}
+			if (this.observer2) {
+				this.observer2.disconnect();
+				this.observer2 = null;
+			}
+		},
 
-		},
 		onReady() {
-			// #ifdef MP-WEIXIN
-			this.getComponentHeight();
-			// #endif
+			this.observer = uni.createIntersectionObserver(this);
+			this.observer2 = uni.createIntersectionObserver(this);
+			const observerRef = this.observer.relativeTo('#list-header-relative-to');
+			const observerRef2 = this.observer2.relativeTo('#list-header-relative-to');
+			observerRef.observe('.list-header', (res) => {
+				console.log(res, 1)
+				if (res.intersectionRatio > 0) {
+					this.appear = true;
+				} else if (res.intersectionRatio === 0 && res.relativeRect.bottom >= 0) {
+					this.appear = false;
+				}
+			});
+			// observerRef2.observe('.footer', (res) => {
+			// 	console.log(res, 2)
+			// 	if (res.intersectionRatio > 0) {
+			// 		this.appear2 = true;
+			// 	} else {
+			// 		this.appear2 = false;
+			// 	}
+			// })
 		},
 		onReachBottom() {
-
+			this.getList();
 		},
 		methods: {
-			getComponentHeight: function() {
-				const query = uni.createSelectorQuery().in(this);
-				query.select('#qrcode-add-footer').boundingClientRect(rect => {
-					if (rect) {
-						this.componentHeight = rect.height;
+			getList() {
+				if (this.noMore || this.loading) return;
+				this.loading = true;
+				fetchData(this.formData).then(res => {
+					console.log(res)
+					const newList = res.list || [];
+					const newListCount = newList.length;
+					if (newListCount === 0 || newListCount < this.formData.limit) {
+						this.noMore = true;
+						console.log(newListCount === 0 ? '没有列表数据' : '最后一页，没有更多了!');
+					} else {
+						this.formData.page += 1;
 					}
-				}).exec();
-			},
-			openChannelsActivity() {
-			  const finderUserName = 'sphzLWUW8Tbd8Dc';
-			  const feedId = 'export/UzFfAgtgekIEAQAAAAAA9pgUq76ibAAAAAstQy6ubaLX4KHWvLEZgBPEmIIsHzolL4SKzNPgMJqeCWsEVDkxuKzXDMTuWfWc';
-			  
-			  // 基础参数校验
-			  if (!finderUserName || !feedId) {
-			    uni.showToast({ title: '缺少视频号信息', icon: 'none' });
-			    return;
-			  }
-			
-			  // 直接跳转普通视频（无需获取直播预告）
-			  wx.openChannelsActivity({
-			    finderUserName: finderUserName, // 视频号ID（必填）
-			    feedId: feedId, // 视频唯一标识（必填）
-			    
-			    success: (res) => {
-			      console.log('跳转成功', res);
-			    },
-			    fail: (err) => {
-			      console.error('跳转失败', err);
-			     
-			    }
-			  });
+					if (newListCount > 0) {
+						this.list = [...this.list, ...newList];
+					}
+					this.loading = false;
+				}).catch(err => {
+					this.loading = false;
+				})
 			}
-		}
+		},
 	}
 </script>
 
 <style scoped lang="scss">
-	.container {
+	.banner {
+		position: sticky;
+		top: 0;
 		width: 100%;
-		min-height: 100vh;
-		background-color: #fff;
+		height: 500rpx;
+
+		image {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			background: linear-gradient(#ff1e008f, #b100ebd1, #f5f5f5);
+		}
 	}
 
-	.video-info {
+	.list-container {
 		width: 100%;
+		border-radius: 40rpx 40rpx 0 0;
+		min-height: 300rpx;
+		background-color: #f5f5f5;
+		position: relative;
 
-		&__video-box {
+		.list-header {
 			width: 100%;
-			background-color: #fff;
-
-			.video {
-				width: 100%;
-				height: 340rpx;
-			}
+			text-align: center;
+			padding: 30rpx 0;
+			font-size: 28rpx;
+			position: sticky;
+			top: 0;
+			opacity: 0;
+			transform: translateX(-99%);
+			transition: 0.3s ease-out;
 		}
 
-		.info-txt {
+		.list-header--show {
+			opacity: 1;
+			transform: translateX(0%);
+		}
+
+		.list-card {
 			padding: 30rpx;
-			color: #9F9F9F;
-			font-size: 28rpx;
+			padding-top: 50rpx;
+			padding-bottom: 0;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			row-gap: 30rpx;
+			.list-item {
+				width: 100%;
+				height: 220rpx;
+				border-radius: 20rpx;
+				background-color: #fff;
+			}
+		}
+	}
+
+	.loading {
+		width: 100%;
+		padding: 20rpx 0;
+		font-size: 28rpx;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.footer {
+		border-radius: 40rpx 40rpx 0 0;
+		position: relative;
+		width: 100%;
+		height: 100vh;
+		background: red;
+		margin-top: 250rpx;
+	}
+
+	.footer-appear {
+		border-radius: 0;
+	}
+
+	/* 激光扫动骨架屏样式 */
+	.list-skeleton {
+		height: 220rpx;
+		background: #fff;
+		width: 100%;
+		border-radius: 8rpx;
+		/* 基础背景（浅灰色底） */
+		background-color: #f5f5f5;
+		/* 核心：渐变光带 + 动画 */
+		background: linear-gradient(90deg, hsla(0, 0%, 74.5%, .2) 25%, hsla(0, 0%, 50.6%, .24) 37%, hsla(0, 0%, 74.5%, .2) 63%);
+		background-size: 400% 100%;
+		animation: skeleton-sweep 1.4s ease infinite;
+	}
+	
+	@keyframes skeleton-sweep {
+		0% {
+			    background-position: 100% 50%;
+		}
+		100% {
+			    background-position: 0 50%;
 		}
 	}
 </style>

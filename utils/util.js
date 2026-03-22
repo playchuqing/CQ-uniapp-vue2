@@ -110,5 +110,15 @@ export default {
 		} else {
 			callPhone();
 		}
-	}
+	},
+	// 1. 防抖工具函数（核心：过滤高频点击）
+	    debounce(func, delay = 300) {
+	      let timer = null;
+	      return (...args) => {
+	        clearTimeout(timer); // 每次点击都清除上一个定时器
+	        timer = setTimeout(() => {
+	          func.apply(this, args); // 只执行最后一次点击的回调
+	        }, delay);
+	      };
+	    }
 }

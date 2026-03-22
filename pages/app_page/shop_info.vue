@@ -4,7 +4,7 @@
 		<HeaderBar
 			ref="header-bar"
 			class="header-bar"
-			BarTitle="门店详情"
+			title="门店详情"
 			:Config="{
 				indexBgHid: true,
 				backgroundColor: showNavBg?'#fff':'transparent',

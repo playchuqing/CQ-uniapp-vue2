@@ -87,7 +87,7 @@
 			btnStyle: {
 				type: [Object],
 				default: () => ({
-					color: '#3D8B51'
+					color: '#212593'
 				})
 			}
 		},
